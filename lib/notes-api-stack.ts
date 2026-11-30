@@ -66,7 +66,7 @@ export class NotesApiStack extends cdk.Stack {
     const fn = new nodejs.NodejsFunction(this, 'NotesHandler', {
       entry: path.join(__dirname, '../lambda/notes.ts'),
       handler: 'handler',
-      runtime: lambda.Runtime.NODEJS_20_X,
+      runtime: lambda.Runtime.NODEJS_22_X,
       logGroup: functionLogs,
       role: executionRole,
       tracing: lambda.Tracing.ACTIVE,
