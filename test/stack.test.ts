@@ -33,7 +33,7 @@ describe('serverless foundation', () => {
       MethodSettings: Match.arrayWith([Match.objectLike({ ThrottlingRateLimit: 5, ThrottlingBurstLimit: 10 })]),
     });
     template.hasResourceProperties('AWS::Lambda::Function', {
-      Runtime: 'nodejs20.x', TracingConfig: { Mode: 'Active' }, Timeout: 10,
+      Runtime: 'nodejs22.x', TracingConfig: { Mode: 'Active' }, Timeout: 10,
     });
     template.hasResourceProperties('AWS::IAM::Policy', {
       PolicyDocument: { Statement: Match.arrayWith([Match.objectLike({
