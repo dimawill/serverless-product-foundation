@@ -94,9 +94,17 @@ npx cdk destroy ServerlessNotes-prod -c stage=prod
 
 For **one** low-traffic stage in a common US region: roughly **$5–$25/month** *as a planning estimate*, assuming ~10k API requests, ~10k DynamoDB read/write operations, 1 GB table storage/PITR, 1 GB log ingestion, 100 monthly active Cognito users, default X-Ray sampling, 2 alarms, no SMS, no WAF, no data egress beyond tiny API responses, and ignoring free-tier credits. Region, Cognito tier/pricing, retries, data size, tracing, logs and orphaned retained resources can change the bill substantially. Check [AWS Pricing Calculator](https://calculator.aws/) and account billing alerts before deployment; add dev and prod separately. AWS WAF would add its own WebACL/rule/request fees.
 
-## Results: to be filled after deployment
+## Verified deployment
 
-No AWS deployment or real smoke test was performed for this repository. Local automated tests and CDK synth verify intended structure and handler behavior only; capture actual outputs, restore test, traffic profile, observed costs and security review after deployment.
+**Deployed and smoke-tested on 2026-12-01 (dev stack, eu-west-2).**
+
+- The `ServerlessNotes-dev` CDK stack deployed in a sandbox AWS account in about 92 seconds.
+- An unauthenticated API request returned `401 Unauthorized`.
+- Cognito sign-up, email verification and sign-in worked. The smoke test created, listed/read, updated and deleted a note through the API (`CRUD smoke test passed`).
+- All 10 unit and CDK assertion tests pass. The Lambda runtime is Node.js 22.
+- The dev stack was torn down with `cdk destroy`; no live API endpoint is hosted.
+
+**Not yet measured:** latency, load, cost, restore/PITR, or prod stage deployment.
 
 ## Caveats
 
